@@ -1,0 +1,5 @@
+{
+  "name": "System Offline Notification",
+  "description": "A full-page overlay modal for system offline notification.",
+  "requestFramePermissions": []
+}
