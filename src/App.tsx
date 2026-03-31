@@ -21,7 +21,8 @@ const translations = {
     banner: (
       <>
         亲爱的程里伙伴：为进一步提升使用体验，方便大家更高效地获取内部应用及重要资讯，飞书已上线新版 Home 页。
-        <span className="text-red-600 font-bold mx-1">截止到2026 年 Q2，旧版 Home 页将正式停止服务。</span>
+        <span className="text-red-600 font-bold mx-1">截止到2026年Q2，旧版Home页将正式停止服务。</span>
+        特别提醒您，旧版Home页的【全程搜索】功能所返回的结果可能存在不准确，为避免信息遗漏或获取错误内容，建议您使用飞书内的搜索功能进行查找。
         请大家通过以下链接进入飞书工作台，并及时收藏，以便后续便捷访问：
         <a href="https://applink.larkenterprise.com/client/workplace/open" target="_blank" rel="noopener noreferrer" className="text-[#1e88e5] hover:underline mx-1">https://applink.larkenterprise.com/client/workplace/open</a>。
         如在使用过程中有任何疑问或需要协助，欢迎通过邮件联系：
@@ -33,6 +34,7 @@ const translations = {
     modalGreeting: '亲爱的程里伙伴：',
     modalP1: '为进一步提升使用体验，方便大家更高效地获取内部应用及重要资讯，飞书已上线新版 Home 页。',
     modalHighlight: '截止到 2026 年 Q2，旧版 Home 页将正式停止服务。',
+    modalWarning: '特别提醒您，旧版Home页的【全程搜索】功能所返回的结果可能存在不准确，为避免信息遗漏或获取错误内容，建议您使用飞书内的搜索功能进行查找。',
     modalP2: '请大家通过以下链接进入飞书工作台，并及时收藏，以便后续便捷访问：',
     modalP3: (
       <>
@@ -74,6 +76,7 @@ const translations = {
       <>
         Dear colleagues, to further enhance the user experience and provide more convenient access to internal applications and important information, the new Home page has been launched on Lark. The current Home page will be 
         <span className="text-red-600 font-bold mx-1">officially retired in Q2 2026.</span> 
+        Please be advised that the search results returned by the [Trip Search] feature on the old Home page may be inaccurate. To avoid missing information or retrieving incorrect content, we recommend using the search function within Lark instead. 
         Please access the Lark Workplace via the following link and bookmark it for future use: 
         <a href="https://applink.larkenterprise.com/client/workplace/open" target="_blank" rel="noopener noreferrer" className="text-[#1e88e5] hover:underline mx-1">https://applink.larkenterprise.com/client/workplace/open</a>. 
         If you have any questions or require assistance during this transition, please feel free to contact us at 
@@ -85,6 +88,7 @@ const translations = {
     modalGreeting: 'Dear colleagues,',
     modalP1: 'To further enhance the user experience and provide more convenient access to internal applications and important information, the new Home page has been launched on Lark.',
     modalHighlight: 'The current Home page will be officially retired in Q2 2026.',
+    modalWarning: 'Please be advised that the search results returned by the [Trip Search] feature on the old Home page may be inaccurate. To avoid missing information or retrieving incorrect content, we recommend using the search function within Lark instead.',
     modalP2: 'Please access the Lark Workplace via the following link and bookmark it for future use:',
     modalP3: (
       <>
@@ -118,7 +122,11 @@ export default function App() {
 
   const toggleLang = (e: React.MouseEvent) => {
     e.preventDefault();
-    setLang(lang === 'en' ? 'zh' : 'en');
+    const newLang = lang === 'en' ? 'zh' : 'en';
+    setLang(newLang);
+    if (newLang === 'zh') {
+      setShowModal(true);
+    }
   };
 
   return (
@@ -279,6 +287,10 @@ export default function App() {
                       {t.modalHighlight}
                     </p>
                   </div>
+                  
+                  <p className="text-red-600 font-medium">
+                    {t.modalWarning}
+                  </p>
                   
                   <p>
                     {t.modalP2}
